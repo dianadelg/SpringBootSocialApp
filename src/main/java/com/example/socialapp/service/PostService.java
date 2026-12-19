@@ -57,6 +57,7 @@ public class PostService {
 		this.nextId++; //this is reassigning a variable and we need it to increase every time it's called, so nextId cannot be final. Long is an immutable
 		//wrapper class like String is immutable, so incrementing a Long requires assigning a reference representing a new value
 		return newPost;
-	}
+	} //this is the functionality for creating a post, but we need to call it via our PostController, which receives the request and this service will perform the createPost
+	//action
 
 }

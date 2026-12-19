@@ -18,6 +18,7 @@ we COULD implement a simple API without DTOs but separating these responsibiliti
 //Responsibility of DTO is just for carrying information. Hence why it does not have createPost() method
 //TL;DR: DTO carries instructions, service carries them out
 
+//this class represents incoming data. what author submits
 public class CreatePostRequest{
     //spring converts list of post objects into JSON and vice versa -- this is called serialization and deserialization
     //will use @RequestBody in controller to tell Spring to deserialize the incoming JSON into our DTO
