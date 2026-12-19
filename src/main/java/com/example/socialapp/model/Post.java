@@ -1,4 +1,8 @@
 package com.example.socialapp.model;
+/*
+Model represents what we manage internally. DTOs represent what we exchange externally
+DTOs help separate our API contract from our internal implementation -- we still need backend validation and/or authorization with this
+*/
 
 public class Post {
 	 /*
@@ -22,7 +26,7 @@ public class Post {
      * Creates a new Post object with an ID,
      * an author, and content.
      */
-    public Post(Long id, String author, String content) {
+    public Post(Long id, String author, String content) { //creates the actual post object
         this.id = id;
         this.author = author;
         this.content = content;
