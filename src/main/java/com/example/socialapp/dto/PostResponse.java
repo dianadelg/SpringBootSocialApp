@@ -8,14 +8,14 @@ the response DTO gets populated by our own java code, after the service creates 
 public class PostResponse{
 
 //TODO: declare the three private attributes
-private final Long Id;
+private final Long id;
 private final String author;
 private final String content;
 //all final because we don't want anyone reassigning response values
 
 //TODO: constructor accepting all three values
-public PostResponse(Long Id, String author, String content){
-    this.Id = Id; //we use this instead of nextId name because this is representing a post that has already been created
+public PostResponse(Long id, String author, String content){
+    this.id = id; //we use this instead of nextId name because this is representing a post that has already been created
     this.author = author;
     this.content = content;
 }
@@ -24,7 +24,7 @@ public PostResponse(Long Id, String author, String content){
 //TODO: getters
 
 public Long getId() {
-    return this.Id;
+    return this.id;
 }
 public String getAuthor() {
     return this.author;

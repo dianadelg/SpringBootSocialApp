@@ -5,8 +5,9 @@ DTOs help separate our API contract from our internal implementation -- we still
 */
 
 public class Post {
-	 /*
-     * A unique identifier for each post.
+	//Post class - A unique identifier for each post. Represents a thing (an individual social media post!) 
+	
+	/*
      * Long allows us to store large whole numbers.
      */
     private Long id;
