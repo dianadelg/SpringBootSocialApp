@@ -9,14 +9,14 @@ public class PostResponse{
 
 //TODO: declare the three private attributes
 private final Long id;
-private final String author;
+private final Long userId; //author
 private final String content;
 //all final because we don't want anyone reassigning response values
 
 //TODO: constructor accepting all three values
-public PostResponse(Long id, String author, String content){
+public PostResponse(Long id, Long userId, String content){
     this.id = id; //we use this instead of nextId name because this is representing a post that has already been created
-    this.author = author;
+    this.userId = userId;
     this.content = content;
 }
 //three arg constructor since our controller already knows all three vals
@@ -26,8 +26,8 @@ public PostResponse(Long id, String author, String content){
 public Long getId() {
     return this.id;
 }
-public String getAuthor() {
-    return this.author;
+public Long getUserId() {
+    return this.userId;
 }
 public String getContent() {
     return this.content;

@@ -3,6 +3,7 @@ package com.example.socialapp.dto;
 /*
 This is a DTO -- data transfer object. used to carry data between processes, 
 layers, or systems—most commonly across an API or network boundary—without dragging along business logic or internal database structures
+We use a request DTO to capture JSON body information
 
 in this, we can put additional fields, but the author only needs to supply their name and content because we do not want them controlling those attributes
 instead, we can define a separate class specifying exactly what data our creation endpoint accepts
@@ -24,7 +25,7 @@ public class CreatePostRequest{
     //will use @RequestBody in controller to tell Spring to deserialize the incoming JSON into our DTO
 
     //TODO: declare the two private attributes
-    private String author; //this is NOT final because for a DTO, we need to populate it during deserialization
+    private Long userId; //this is NOT final because for a DTO, we need to populate it during deserialization
     private String content; //do not want final because this will get reassigned when we edit content
 
     //no arg constructor
@@ -38,12 +39,12 @@ public class CreatePostRequest{
 
     //getters and setters
 
-    public String getAuthor() {
-        return this.author;
+    public Long getUserId() {
+        return this.userId;
     }
 
-    public void setAuthor(String author) {
-        this.author = author;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     } 
     
     public String getContent() {

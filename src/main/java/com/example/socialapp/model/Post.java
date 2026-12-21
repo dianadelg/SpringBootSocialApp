@@ -15,7 +15,8 @@ public class Post {
     /*
      * The name of the person who created the post.
      */
-    private String author;
+    private final Long userId; //changing this for author now, made it final because a user can edit their post's content 
+    //but should not be able to transfer ownership of their post to another user
 
 	/*
      * The text content of the post.
@@ -27,9 +28,9 @@ public class Post {
      * Creates a new Post object with an ID,
      * an author, and content.
      */
-    public Post(Long id, String author, String content) { //creates the actual post object
+    public Post(Long id, Long userId, String content) { //creates the actual post object
         this.id = id;
-        this.author = author;
+        this.userId = userId;
         this.content = content;
     }
     
@@ -41,12 +42,8 @@ public class Post {
 		this.id = id;
 	}
 
-	public String getAuthor() {
-		return author;
-	}
-
-	public void setAuthor(String author) {
-		this.author = author;
+	public Long getUserId() {
+		return userId;
 	}
 
 	public String getContent() {
