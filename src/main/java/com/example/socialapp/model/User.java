@@ -1,22 +1,44 @@
 package com.example.socialapp.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity 
+@Table(name="users")
 public class User {
 	
 	//represents a user of our social media app
 	//will eventually need to verify that username isn't already taken
-
-	private final Long userId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name="user_id")
+	private Long userId;
+	
+	@Column(name = "first_name", nullable = false)
 	private String firstName;
+	
+	@Column(name = "last_name", nullable = false)
 	private String lastName;
+	
+	@Column(name = "username", unique = true, nullable = false)
 	private String username;
+	
+	@Column(name = "email",unique = true, nullable = false)
 	private String email;
 	
-	public User(Long userId, String firstName, String lastName, String username, String email) {
-		this.userId = userId;
+	public User(String firstName, String lastName, String username, String email) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.username = username;
 		this.email = email;
+	}
+	
+	protected User() {
+		//required by JPA
 	}
 	
 	public String getFirstName() {
