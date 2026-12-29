@@ -37,9 +37,8 @@ public class PostService {
 	}
 
 	public List<Post> getPosts() {
-		// change this to return the posts, before hardcoded to add posts
+		// Retrieve all persisted posts from the database.
 		return postRepository.findAll();
-		// defensive copy so we cannot accidentally clear out our returned attribute
 	}
 
 	public Post createPost(Long userId, String content) { // coordinates the entire process of creating and storing a
@@ -80,8 +79,20 @@ public class PostService {
 	 * Memory cue: Model = the thing. Service = coordinates the work involving the
 	 * thing.
 	 *
-	 * For now, we store posts in memory using an ArrayList. Later, we will
-	 * introduce a repository and database for persistent storage.
+	 *
+	 * PostService coordinates business operations involving posts.
+	 *
+	 * Responsibilities:
+	 * - Validate business rules.
+	 * - Coordinate with other services.
+	 * - Use PostRepository to retrieve and persist posts.
+	 *
+	 * PostgreSQL is responsible for persistent storage
+	 * and generating unique post IDs.
+	 *
+	 * Model = the thing.
+	 * Service = coordinates work involving the thing.
+	 * Repository = provides access to persisted data.
 	 */
 
 }
